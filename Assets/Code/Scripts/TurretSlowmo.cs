@@ -1,6 +1,8 @@
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class TurretSlowmo : MonoBehaviour, ITurret {
 
@@ -83,8 +85,10 @@ public class TurretSlowmo : MonoBehaviour, ITurret {
         TurretUpgradeUI.main.Close();
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmosSelected() {
         Handles.color = Color.cyan;
         Handles.DrawWireDisc(transform.position, transform.forward, targetingRange);
     }
+#endif
 }

@@ -1,5 +1,7 @@
-using UnityEditor;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class Turret : MonoBehaviour, ITurret {
 
@@ -104,8 +106,10 @@ public class Turret : MonoBehaviour, ITurret {
         TurretUpgradeUI.main.Close();
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmosSelected() {
         Handles.color = Color.cyan;
         Handles.DrawWireDisc(transform.position, transform.forward, targetingRange);
     }
+#endif
 }
