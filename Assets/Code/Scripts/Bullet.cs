@@ -33,7 +33,7 @@ public class Bullet : MonoBehaviour {
 
     private void OnCollisionEnter2D(Collision2D other) {
         if (other.transform != target)  {
-            Debug.Log("Bullet hit something other than the target");
+            //Bullet hit something other than the target. Returning...
             return;
         }
 

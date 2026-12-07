@@ -72,7 +72,6 @@ public class Plot : MonoBehaviour {
     // Instantiates the chosen tower on this plot if the player can afford it.
     public bool BuildTower(Tower towerToBuild) {
         ClearPreview();
-        Debug.Log("Building new tower...");
 
         if (towerToBuild == null) {
             Debug.Log("No tower selected.");

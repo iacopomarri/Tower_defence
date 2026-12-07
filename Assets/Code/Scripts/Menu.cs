@@ -26,6 +26,7 @@ public class Menu : MonoBehaviour
     }
 
     // Resolves UI references by GameObject name in the scene hierarchy.
+    // Uses transform.root to reach the Canvas, so inactive objects are found too.
     private void ResolveSceneReferences()
     {
         // Pause button: sibling of this panel under Canvas
@@ -33,8 +34,10 @@ public class Menu : MonoBehaviour
         if (pauseButtonObj != null)
             pauseButton = pauseButtonObj.GetComponent<Button>();
 
-        menuBackdrop = GameObject.Find("Menu Backdrop");
-        pausePanel = GameObject.Find("Pause Panel");
+        // GameObject.Find skips inactive objects; search under Canvas root instead.
+        Transform canvasRoot = transform.root;
+        menuBackdrop = canvasRoot.Find("Menu Backdrop")?.gameObject;
+        pausePanel   = canvasRoot.Find("Pause Panel")?.gameObject;
 
         if (pausePanel != null)
         {
@@ -63,6 +66,7 @@ public class Menu : MonoBehaviour
         if (PlotSelectionManager.main != null)
             PlotSelectionManager.main.Deselect();
 
+        Debug.Log("Opening menu...");
         IsPaused = true;
         Time.timeScale = 0f;
 
