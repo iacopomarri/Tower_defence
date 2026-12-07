@@ -29,8 +29,9 @@ public class Plot : MonoBehaviour {
         sr.color = startColor;
     }
 
-    // Routes click to the PlotSelectionManager (single source of truth for selection).
+    // Routes click to the PlotSelectionManager; ignored while the game is paused.
     private void OnMouseDown() {
+        if (Menu.IsPaused) return;
         PlotSelectionManager.main.SelectPlot(this);
     }
 
