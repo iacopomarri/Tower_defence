@@ -14,7 +14,7 @@ public class LevelManager : MonoBehaviour {
         main = this;
     }
     void Start() {
-        currency = 100;
+        currency = 200;
     }
 
     // Update is called once per frame

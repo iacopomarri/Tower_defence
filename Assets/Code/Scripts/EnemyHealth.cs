@@ -3,11 +3,11 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Attributes")]
-    [SerializeField] private int hitPoints = 2;
+    [SerializeField, Min(1f)] private float hitPoints = 2f;
     [SerializeField] private int currencyWorth = 50;
 
-    private bool isDestroyed = false;  //prevents multiple parallel TakeDamage() invokation from destroying the same enemy many times
-    private int maxHitPoints;
+    private bool isDestroyed;
+    private float maxHitPoints;
     private Transform healthBarFill;
     private SpriteRenderer healthBarRenderer;
 
@@ -67,7 +67,7 @@ public class EnemyHealth : MonoBehaviour
             return;
         }
 
-        float healthRatio = Mathf.Clamp01((float)hitPoints / maxHitPoints);
+        float healthRatio = Mathf.Clamp01(hitPoints / maxHitPoints);
         healthBarFill.localScale = new Vector3(
             HealthBarWidth * healthRatio,
             HealthBarHeight,
@@ -78,15 +78,17 @@ public class EnemyHealth : MonoBehaviour
             0f);
     }
 
-    public void TakeDamage(int dmg) 
+    // Keep fractional damage visible and award each kill only once.
+    public void TakeDamage(float dmg)
     {
+        if (isDestroyed) return;
         hitPoints -= dmg;
         UpdateHealthBar();
 
-        if (hitPoints <= 0 && !isDestroyed) {
+        if (hitPoints <= 0f) {
+            isDestroyed = true;
             EnemySpawner.onEnemyDestroy.Invoke();
             LevelManager.main.IncreaseCurrency(currencyWorth);
-            isDestroyed = true;
             Destroy(gameObject);
         }
     }
